@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Interactive Whiteboard - eng.ekhlas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الشاشة الأولى: إدخال أسماء الطلاب -->
+    <div id="screen-1" class="screen active">
+        <div class="card">
+            <h1>🌸 منصة الرياضيات التفاعلية 🌸</h1>
+            <p>أهلاً بكِ يا بشمهندسة إخلاص! أدخلي أسماء الطلاب لبدء المسابقة:</p>
+            <div class="input-group">
+                <input type="text" id="student-name" placeholder="اكتب اسم الطالب ثم اضغط Enter..." onkeypress="handleStudentInput(event)">
+                <button onclick="addStudent()">إضافة طالب</button>
+            </div>
+            <div id="students-container" class="chips-container"></div>
+            <button class="start-btn" onclick="startQuiz()">بدء المسابقة 🚀</button>
+        </div>
+    </div>
+
+    <!-- الشاشة الثانية: السبورة التفاعلية والأسئلة -->
+    <div id="screen-2" class="screen">
+        <div class="top-bar">
+            <div id="current-responder-badge" class="badge">🎯 دور البطل/ة: --</div>
+            <div id="live-scores-box" class="live-scores"></div>
+        </div>
+
+        <div class="quiz-container">
+            <div class="question-box">
+                <h2 id="question-title">عنوان السؤال</h2>
+                <p id="question-text">نص السؤال سيظهر هنا...</p>
+            </div>
+
+            <!-- السبورة -->
+            <div class="whiteboard-wrapper">
+                <div class="toolbar">
+                    <button onclick="setTool('pen')" id="pen-btn" class="active-tool">✏️ قلم</button>
+                    <button onclick="setTool('eraser')" id="eraser-btn">🧹 مساحة</button>
+                    <button onclick="clearCanvas()">🗑️ مسح السبورة</button>
+                </div>
+                <canvas id="whiteboard" width="800" height="450"></canvas>
+            </div>
+
+            <!-- أزرار التحكم والتقييم -->
+            <div class="controls-bar">
+                <button onclick="prevQuestion()" id="prev-btn" style="background: #718096; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">⬅️ السؤال السابق</button>
+                
+                <div id="eval-buttons">
+                    <button onclick="judgeAnswer(true)" class="correct-btn">إجابة صحيحة ⭐</button>
+                    <button onclick="judgeAnswer(false)" class="wrong-btn">إجابة خاطئة ❌</button>
+                </div>
+
+                <button onclick="nextQuestion()" id="next-btn" class="next-btn" style="display: none;">السؤال التالي ➡️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشاشة الثالثة: النتائج النهائية -->
+    <div id="screen-3" class="screen">
+        <div class="card">
+            <h1>🏆 نتائج المسابقة النهائية 🏆</h1>
+            <div id="top-student-banner"></div>
+            <div id="final-scoreboard"></div>
+            <button class="start-btn" onclick="location.reload()">إعادة المسابقة 🔄</button>
+        </div>
+    </div>
+
+    <div id="flying-emojis-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
